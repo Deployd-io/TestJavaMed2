@@ -6,6 +6,8 @@ import com.hospital_management_system.service.MedicalHistoryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 
 
@@ -13,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/medical-history")
 public class MedicalHistoryController {
+private static final Logger log = LoggerFactory.getLogger(MedicalHistoryController.class);
 
 
     private final MedicalHistoryService medicalHistoryService;
@@ -20,9 +23,15 @@ public class MedicalHistoryController {
 
     @Autowired
     public MedicalHistoryController(MedicalHistoryService medicalHistoryService) {
+		log.debug(">>> Entering MedicalHistoryController(medicalHistoryService={})", medicalHistoryService);
         this.medicalHistoryService = medicalHistoryService;
+		log.debug("<<< Exiting MedicalHistoryController(medicalHistoryService={})", medicalHistoryService);
+		log.debug("MedicalHistoryController(medicalHistoryService={}): this.medicalHistoryService → {}", medicalHistoryService, this.medicalHistoryService);
+		log.debug("MedicalHistoryController(medicalHistoryService={}): medicalHistoryService → {}", medicalHistoryService, medicalHistoryService);
     }
 
+log.debug("MedicalHistoryController(medicalHistoryService={}): this.medicalHistoryService → {}", medicalHistoryService, this.medicalHistoryService);
+log.debug("MedicalHistoryController(medicalHistoryService={}): medicalHistoryService → {}", medicalHistoryService, medicalHistoryService);
 
     @GetMapping("/{id}")
     public ResponseEntity<MedicalHistory> getMedicalHistoryById(@PathVariable("id") Long id) {

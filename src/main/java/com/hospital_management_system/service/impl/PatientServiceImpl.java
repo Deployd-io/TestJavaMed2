@@ -16,8 +16,11 @@ import org.springframework.stereotype.Service;
 
 
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 @Service
 public class PatientServiceImpl implements PatientService {
+private static final Logger log = LoggerFactory.getLogger(PatientServiceImpl.class);
 
 
     private final PatientRepository patientRepository;
@@ -42,9 +45,13 @@ public class PatientServiceImpl implements PatientService {
 
 
     public Patient createPatient(PatientDTO patientDTO) {
+		log.debug(">>> Entering createPatient(patientDTO={})", patientDTO);
+		long start = System.currentTimeMillis();
         Patient patient = modelMapper.map(patientDTO, Patient.class);
         patient = patientRepository.save(patient);
 
+log.debug("createPatient(patientDTO={}): patient → {}", patientDTO, patient);
+log.info("createPatient(patientDTO)={}: save query executed in {} ms", patientDTO, (System.currentTimeMillis() - start));
 
         // Map MedicalHistory
         MedicalHistory medicalHistory = modelMapper.map(patientDTO.getMedicalHistory(), MedicalHistory.class);
@@ -59,6 +66,7 @@ public class PatientServiceImpl implements PatientService {
             appointment.setPatient(finalPatient);
             appointmentRepository.save(appointment);
         });
+		log.info("createPatient(patientDTO)={}: save query executed in {} ms", patientDTO, (System.currentTimeMillis() - start));
 
 
         // Map Billing
@@ -66,12 +74,16 @@ public class PatientServiceImpl implements PatientService {
         billing.setPatient(patient);
         billingRepository.save(billing);
 
+log.info("createPatient(patientDTO)={}): SOC2-AUDIT [CC6.6]: Database transaction completed", patientDTO);
 
+		log.debug("<<< Exiting createPatient(patientDTO={})", patientDTO);
         return patient;
     }
 
 
     public List<Patient> getAllPatients() {
+		log.debug(">>> Entering getAllPatients()");
+		log.debug("<<< Exiting getAllPatients()");
         return patientRepository.findAll();
     }
 }
