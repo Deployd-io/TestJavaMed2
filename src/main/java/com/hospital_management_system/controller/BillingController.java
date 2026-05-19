@@ -6,11 +6,14 @@ import com.hospital_management_system.service.BillingService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 
 @RestController
 @RequestMapping("/api/billing")
 public class BillingController {
+private static final Logger log = LoggerFactory.getLogger(BillingController.class);
 
 
     private final BillingService billingService;
@@ -18,11 +21,16 @@ public class BillingController {
 
     @Autowired
     public BillingController(BillingService billingService) {
+	log.debug(">>> Entering BillingController(billingService={})", billingService);
 
 
+		log.debug("BillingController(billingService={}): billingService → {}", billingService, billingService);
         this.billingService = billingService;
+		log.debug("<<< Exiting BillingController(billingService={})", billingService);
+		log.debug("BillingController(billingService={}): this.billingService → {}", billingService, this.billingService);
     }
 
+log.debug("BillingController(billingService={}): this.billingService → {}", billingService, this.billingService);
 
 
 
